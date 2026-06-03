@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartup — Commission & Cost Calculator</title>
+  <meta name="description" content="Cartup seller tool: instantly match your product to its commission category and calculate the true total cost price including Cartup's commission (VAT inclusive)." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── Animated Background ─────────────────────────────────── -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- ─── Header ────────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner container">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#logoGrad)"/>
+            <path d="M10 13h16M10 18h10M10 23h13" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="27" cy="23" r="3" fill="#fff" opacity=".85"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Cartup</span>
+          <span class="brand-tag">Seller Portal</span>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        Commission Calculator
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── Hero ──────────────────────────────────────────────────── -->
+  <section class="hero container">
+    <h1 class="hero-title">Commission &amp; Cost Calculator</h1>
+    <p class="hero-subtitle">
+      Type a product name to find its Cartup category, enter your cost price, and instantly
+      see the commission amount and your true <strong>total cost price</strong>.
+    </p>
+  </section>
+
+  <!-- ─── Main App ───────────────────────────────────────────────── -->
+  <main class="app-grid container" id="main-content">
+
+    <!-- ── Input Card ──────────────────────────────────────────── -->
+    <section class="card input-card" aria-label="Input area">
+
+      <!-- Data source toggle -->
+      <div class="data-source-bar">
+        <span class="ds-label">Commission Data</span>
+        <div class="ds-status" id="dsStatus">
+          <span class="ds-dot loaded" id="dsDot" aria-hidden="true"></span>
+          <span id="dsText">Built-in data loaded</span>
+        </div>
+        <label class="upload-btn" for="csvUpload" title="Upload your own CSV file to override built-in data">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M16.88 9.94A5 5 0 1 0 9 4.07V3a1 1 0 0 0-2 0v1.07A5.002 5.002 0 0 0 3.12 9.94 4 4 0 1 0 5 17h10a4 4 0 0 0 1.88-7.06zM11 11.59l2.3-2.3a1 1 0 0 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4A1 1 0 0 1 6.7 9.3L9 11.59V7a1 1 0 0 1 2 0v4.59z"/></svg>
+          Upload CSV
+        </label>
+        <input type="file" id="csvUpload" accept=".csv" class="visually-hidden" aria-label="Upload commission CSV file" />
+      </div>
+
+      <!-- 1. Product search -->
+      <div class="field-group" id="searchGroup">
+        <label class="field-label" for="productSearch">
+          <svg class="field-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.477l4.817 4.816a1 1 0 01-1.414 1.414l-4.816-4.817A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+          Product Name / Keywords
+        </label>
+        <div class="search-wrapper">
+          <input
+            type="text"
+            id="productSearch"
+            class="field-input"
+            placeholder="e.g. Batting Gloves, Rice Cooker, Gaming Laptop…"
+            autocomplete="off"
+            aria-autocomplete="list"
+            aria-controls="categoryDropdown"
+            aria-expanded="false"
+          />
+          <button class="clear-btn" id="clearSearch" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+          </button>
+          <!-- Search results dropdown -->
+          <ul class="dropdown" id="categoryDropdown" role="listbox" aria-label="Matching categories" hidden></ul>
+        </div>
+        <p class="field-hint" id="searchHint">Start typing to see matching categories.</p>
+      </div>
+
+      <!-- Selected category pill -->
+      <div class="selected-category" id="selectedCategory" hidden>
+        <svg class="sel-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        <span id="selectedCategoryText"></span>
+        <button class="sel-change" id="changeCategory" aria-label="Change category">Change</button>
+      </div>
+
+      <!-- 2. Cost price input -->
+      <div class="field-group" id="costGroup">
+        <label class="field-label" for="costPrice">
+          <svg class="field-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"/><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd"/></svg>
+          Initial Cost Price
+        </label>
+        <div class="currency-wrapper">
+          <span class="currency-symbol" aria-hidden="true">৳</span>
+          <input
+            type="number"
+            id="costPrice"
+            class="field-input currency-input"
+            placeholder="0.00"
+            min="0"
+            step="0.01"
+            aria-label="Initial cost price in BDT"
+          />
+        </div>
+        <p class="field-hint error-hint" id="costError" hidden>Please enter a valid positive price.</p>
+      </div>
+
+      <!-- Calculate button -->
+      <button class="calc-btn" id="calcBtn" disabled aria-label="Calculate total cost">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6zm1 2a1 1 0 000 2h6a1 1 0 100-2H7zm6 7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-3 3a1 1 0 100 2h.01a1 1 0 100-2H10zm-4 1a1 1 0 011-1h.01a1 1 0 110 2H7a1 1 0 01-1-1zm1-4a1 1 0 100 2h.01a1 1 0 100-2H7zm2 1a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zm4-4a1 1 0 100 2h.01a1 1 0 100-2H13zM9 9a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1zM7 8a1 1 0 000 2h.01a1 1 0 000-2H7z" clip-rule="evenodd"/></svg>
+        Calculate Cost
+      </button>
+    </section>
+
+    <!-- ── Results Card ────────────────────────────────────────── -->
+    <section class="card results-card" id="resultsCard" aria-label="Calculation results" aria-live="polite">
+
+      <!-- Empty state -->
+      <div class="results-empty" id="resultsEmpty">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="48" height="40" rx="6" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <path d="M24 32h16M32 24v16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="empty-title">No results yet</p>
+        <p class="empty-sub">Search for a product, select a category, enter the cost price, then click <strong>Calculate Cost</strong>.</p>
+      </div>
+
+      <!-- Results content (hidden until calculated) -->
+      <div class="results-content" id="resultsContent" hidden>
+
+        <div class="results-header">
+          <h2 class="results-title">Calculation Results</h2>
+          <button class="copy-btn" id="copyBtn" aria-label="Copy results to clipboard" title="Copy results">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/></svg>
+            Copy
+          </button>
+        </div>
+
+        <!-- Category info -->
+        <div class="result-meta">
+          <div class="meta-item">
+            <span class="meta-label">Matched Category</span>
+            <span class="meta-value category-path" id="rCategoryPath">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Category ID</span>
+            <span class="meta-value" id="rCategoryId">—</span>
+          </div>
+        </div>
+
+        <!-- Breakdown -->
+        <div class="breakdown">
+          <div class="breakdown-row">
+            <div class="breakdown-label">
+              <span class="bd-dot bd-blue" aria-hidden="true"></span>
+              Initial Cost Price
+            </div>
+            <div class="breakdown-value" id="rInitialCost">৳ 0.00</div>
+          </div>
+
+          <div class="breakdown-row">
+            <div class="breakdown-label">
+              <span class="bd-dot bd-amber" aria-hidden="true"></span>
+              Commission Rate
+              <span class="rate-badge" id="rRateBadge">0%</span>
+            </div>
+            <div class="breakdown-value" id="rCommissionExcl">
+              <small class="excl-label">Excl. VAT</small>
+              <span id="rRateExcl">0%</span>
+            </div>
+          </div>
+
+          <div class="breakdown-row commission-row">
+            <div class="breakdown-label">
+              <span class="bd-dot bd-red" aria-hidden="true"></span>
+              Commission Amount <small>(incl. VAT)</small>
+            </div>
+            <div class="breakdown-value highlight-amber" id="rCommissionAmt">৳ 0.00</div>
+          </div>
+
+          <div class="breakdown-divider" aria-hidden="true"></div>
+
+          <div class="breakdown-row total-row">
+            <div class="breakdown-label total-label">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7H17a1 1 0 010 2h-3.107l.84 3H17a1 1 0 110 2h-2.737l.527 2.108A1 1 0 0113.832 18H6.168a1 1 0 01-.967-1.256L5.738 14H3a1 1 0 110-2h3.107l.84-3H4a1 1 0 010-2h3.146l1.179-4.256A1 1 0 0112 2z" clip-rule="evenodd"/></svg>
+              Total Cost Price
+            </div>
+            <div class="breakdown-value total-value" id="rTotalCost">৳ 0.00</div>
+          </div>
+        </div>
+
+        <!-- Formula note -->
+        <div class="formula-note">
+          <strong>Formula:</strong>
+          Total = Initial Cost + (Initial Cost × Commission Rate incl. VAT)
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─── Info Strip ─────────────────────────────────────────────── -->
+  <section class="info-strip container" aria-label="How it works">
+    <div class="info-card">
+      <div class="info-icon" aria-hidden="true">①</div>
+      <p>Type your <strong>product name</strong> to fuzzy-match it to the Cartup commission category.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon" aria-hidden="true">②</div>
+      <p>Pick the <strong>correct category</strong> from the dropdown suggestions.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon" aria-hidden="true">③</div>
+      <p>Enter your <strong>cost price</strong> and click Calculate to see the full breakdown.</p>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>© 2025 Cartup Seller Portal &nbsp;·&nbsp; Commission rates subject to change — always verify with the latest published schedule.</p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
