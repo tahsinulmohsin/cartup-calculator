@@ -1,16 +1,18 @@
 # 🛒 Cartup — Commission & Cost Calculator
 
+> 🌐 **Live at [cartup-calculator.vercel.app](https://cartup-calculator.vercel.app)**
+
 <div align="center">
 
 ![Cartup Banner](https://img.shields.io/badge/Cartup-Seller%20Portal-6366f1?style=for-the-badge&logo=shopify&logoColor=white)
 ![Version](https://img.shields.io/badge/version-1.0.0-10b981?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-f59e0b?style=for-the-badge)
-![Deployment](https://img.shields.io/badge/deployed%20on-Vercel-000000?style=for-the-badge&logo=vercel)
+[![Deployment](https://img.shields.io/badge/deployed%20on-Vercel-000000?style=for-the-badge&logo=vercel)](https://cartup-calculator.vercel.app)
 
 **A smart, single-page seller tool for the Cartup e-commerce platform (Bangladesh)**  
 Instantly match products to commission categories and calculate true total cost prices.
 
-[🚀 Live Demo](#) · [📝 Report a Bug](../../issues) · [💡 Request a Feature](../../issues)
+[🚀 Live Demo](https://cartup-calculator.vercel.app) · [📝 Report a Bug](../../issues) · [💡 Request a Feature](../../issues)
 
 </div>
 
@@ -178,7 +180,9 @@ cartup-calculator/
 
 ## 🚢 Deployment
 
-### Vercel (Live)
+### Vercel (Live) ✅
+
+**🌐 https://cartup-calculator.vercel.app**
 
 The app is deployed on Vercel and automatically redeployed on every push to `main`.
 
